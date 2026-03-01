@@ -42,7 +42,7 @@ GOOGLE_API_KEY=your_api_key_here
 
 ```bash
 mkdir -p data/db
-sqlite3 data/db/logs.db "CREATE TABLE IF NOT EXISTS chat_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT, answer TEXT);"
+sqlite3 data/db/logs.db "CREATE TABLE IF NOT EXISTS chat_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT, answer TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);"
 ```
 
 （Windows の場合は `mkdir data\db` のうえ、sqlite3 が使える環境で同様に実行してください。）
@@ -85,6 +85,33 @@ rag/
         └── logs.db      # チャットログ用 SQLite
 ```
 
-## ライセンス
+## ライセンス・利用規約
 
-特になし（プロジェクトに合わせて記載してください）。
+### 本プロジェクト
+
+本リポジトリのソースコードは **Apache License 2.0** で提供されています。  
+詳細は [LICENSE](LICENSE) を参照してください。
+
+### 依存ライブラリ
+
+本プロジェクトは以下のオープンソースライブラリを利用しています。いずれも Apache 2.0 と両立する寛容なライセンスです。
+
+| ライブラリ | ライセンス | 備考 |
+|-----------|------------|------|
+| LangChain (langchain-*) | MIT | 商用・改変・再配布可 |
+| ChromaDB | Apache 2.0 | 同ライセンス |
+| pypdf | BSD-3-Clause | 再配布時は著作権表示を保持 |
+| python-dotenv | BSD-3-Clause | 同上 |
+
+これらは `pip install` で利用するのみであり、本リポジトリにはソースを同梱していません。各ライブラリの利用条件は各プロジェクトの LICENSE に従います。
+
+### Google Gemini API（LLM）
+
+回答生成には **Google Gemini API** を使用しています。
+
+- **コードの公開**: 本プロジェクトを GitHub で公開することは、Gemini の利用規約に反しません。API を「再販売」したり、本プロジェクトが「別の API として提供」するのでなければ問題ありません。利用者は各自で API キーを取得して利用します。
+- **商用利用**: Gemini API は商用利用可能です。生成結果の知的財産権は利用者に帰属します（Google の規約による）。
+- **遵守事項**: 利用者は [Google AI 利用ポリシー](https://ai.google.dev/gemini-api/docs/usage-policies) に従う必要があります。禁止用途に該当する利用は行わないでください。
+- **無料枠**: 無料枠利用時は、送信データが Google のサービス改善に使われる可能性があります。詳細は [Gemini API 追加利用規約](https://ai.google.dev/gemini-api/terms) を確認してください。
+
+本リポジトリの利用者（フォーク・クローンした方）は、Gemini API を利用する際に Google の利用規約に自ら同意する必要があります。
